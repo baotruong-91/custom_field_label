@@ -1,3 +1,12 @@
+# frozen_string_literal: true
+
+require 'redmine'
+# include patch to kernel
+require "#{File.dirname(__FILE__)}/lib/redmine_custom_field_label/patches/label_format_patch"
+require "#{File.dirname(__FILE__)}/lib/redmine_custom_field_label/patches/custom_fields_helper_patch"
+require "#{File.dirname(__FILE__)}/lib/redmine_custom_field_label/patches/issues_helper_patch"
+# end of include
+
 Redmine::Plugin.register :redmine_custom_field_label do
   name 'Redmine Custom Field Label plugin'
   author 'Askarov Alikhan'
@@ -6,9 +15,5 @@ Redmine::Plugin.register :redmine_custom_field_label do
   url 'https://github.com/Legomegger/custom_field_label'
   author_url 'https://github.com/Legomegger'
 
-  # include patch to kernel
-  require_dependency 'redmine_custom_field_label/patches/label_format_patch'
-  require_dependency 'redmine_custom_field_label/patches/custom_fields_helper_patch'
-  require_dependency 'redmine_custom_field_label/patches/issues_helper_patch'
-  # end of include
+  requires_redmine version_or_higher: '6.0.0'
 end
